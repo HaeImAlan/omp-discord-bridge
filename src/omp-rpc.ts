@@ -49,12 +49,13 @@ export class OmpRpc {
 	private stderr = "";
 	private closed = false;
 
-	constructor(opts: { bin: string; args: string[]; cwd: string }) {
+	constructor(opts: { bin: string; args: string[]; cwd: string; env: NodeJS.ProcessEnv }) {
 		const { promise, resolve } = Promise.withResolvers<Frame>();
 		this.ready = promise;
 		this.resolveReady = resolve;
 		this.proc = Bun.spawn([opts.bin, ...opts.args], {
 			cwd: opts.cwd,
+			env: opts.env,
 			stdin: "pipe",
 			stdout: "pipe",
 			stderr: "pipe",

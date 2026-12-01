@@ -12,7 +12,7 @@ let overlay: Promise<string> | undefined;
 
 async function currentContinuationModes(cfg: Config): Promise<string[]> {
 	try {
-		const proc = Bun.spawn([cfg.ompBin, "config", "get", "goal.continuationModes"], { stdout: "pipe", stderr: "ignore" });
+		const proc = Bun.spawn([cfg.ompBin, "config", "get", "goal.continuationModes"], { env: cfg.ompEnv, stdout: "pipe", stderr: "ignore" });
 		const [out, code] = await Promise.all([new Response(proc.stdout).text(), proc.exited]);
 		const modes: unknown = code === 0 ? JSON.parse(out) : undefined;
 		if (Array.isArray(modes) && modes.every(m => typeof m === "string")) return modes;

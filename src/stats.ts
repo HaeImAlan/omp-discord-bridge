@@ -58,7 +58,7 @@ export async function statsCard(cfg: Config): Promise<ContainerBuilder> {
 	let stdout: string;
 	try {
 		({ stdout } = await run(cfg.ompBin, ["stats", "--json"], {
-			cwd: cfg.defaultCwd, encoding: "utf8", timeout: 30_000, killSignal: "SIGKILL", maxBuffer: 16 * 1024 * 1024, windowsHide: true,
+			cwd: cfg.defaultCwd, env: cfg.ompEnv, encoding: "utf8", timeout: 30_000, killSignal: "SIGKILL", maxBuffer: 16 * 1024 * 1024, windowsHide: true,
 		}));
 	} catch {
 		return card("error", "Could not collect statistics. Check that `omp stats --json` runs in the configured working directory.", { title });

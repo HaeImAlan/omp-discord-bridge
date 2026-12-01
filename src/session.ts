@@ -184,7 +184,7 @@ export class ChannelSession {
 	): Promise<ChannelSession> {
 		const { cwd, attached } = record;
 		const overlay = await ompOverlay(cfg);
-		const rpc = new OmpRpc({ bin: cfg.ompBin, args: ["--mode", "rpc-ui", "--config", overlay, ...cfg.ompArgs], cwd });
+		const rpc = new OmpRpc({ bin: cfg.ompBin, args: ["--mode", "rpc-ui", "--config", overlay, ...cfg.ompArgs], cwd, env: cfg.ompEnv });
 		const session = new ChannelSession(channel, cwd, rpc, cfg, record.number ?? 0, irc);
 		rpc.onFrame = frame => session.onFrame(frame);
 		void rpc.exited.then(code => session.handleExit(code, onExit));

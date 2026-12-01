@@ -117,7 +117,7 @@ export function sessionChoices(entries: SessionEntry[], typed: string): { name: 
 
 /** Whether a running omp process owns the session, via `omp session lease`. */
 export async function sessionLease(cfg: Config, sessionId: string): Promise<LeaseState> {
-	const proc = Bun.spawn([cfg.ompBin, "session", "lease", "--json", "--", sessionId], { stdout: "pipe", stderr: "pipe" });
+	const proc = Bun.spawn([cfg.ompBin, "session", "lease", "--json", "--", sessionId], { env: cfg.ompEnv, stdout: "pipe", stderr: "pipe" });
 	const [out, code] = await Promise.all([new Response(proc.stdout).text(), proc.exited]);
 	if (code !== 0) return "unknown";
 	try {

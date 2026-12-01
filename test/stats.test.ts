@@ -13,7 +13,7 @@ async function render(script: string) {
 	try {
 		await writeFile(join(cwd, "stats"), `#!/usr/bin/env bun\nif (JSON.stringify(process.argv.slice(2)) !== '["--json"]') process.exit(2);\n${script}`);
 		const cfg: Config = {
-			ompBin: process.execPath, defaultCwd: cwd, ompArgs: ["--session-only-arg"],
+			ompBin: process.execPath, defaultCwd: cwd, ompArgs: ["--session-only-arg"], ompEnv: process.env,
 			token: "", categoryId: "", allowedUsers: new Set(), stateDir: cwd, idleMs: 0,
 		};
 		return JSON.stringify((await statsCard(cfg)).toJSON());

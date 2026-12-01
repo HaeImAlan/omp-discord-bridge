@@ -43,7 +43,7 @@ function truncate(s: string, max: number): string {
 
 /** Asks a short-lived `omp --mode rpc` in `cwd` for its slash commands. */
 export async function fetchOmpCommands(cfg: Config, cwd: string): Promise<OmpCommand[]> {
-	const rpc = new OmpRpc({ bin: cfg.ompBin, args: ["--mode", "rpc", "--no-session", ...cfg.ompArgs], cwd });
+	const rpc = new OmpRpc({ bin: cfg.ompBin, args: ["--mode", "rpc", "--no-session", ...cfg.ompArgs], cwd, env: cfg.ompEnv });
 	try {
 		await rpc.start();
 		const res = await rpc.request({ type: "get_available_commands" });
